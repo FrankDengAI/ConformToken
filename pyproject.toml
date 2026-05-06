@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cts-decode"
+version = "0.2.0"
+description = "Conformal Token Set (CTS) decoding reference implementation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "torch>=2.2.0",
+  "transformers>=4.40.0",
+  "datasets>=2.19.0",
+  "accelerate>=0.30.0",
+  "numpy>=1.26.0",
+  "sentencepiece>=0.2.0",
+  "protobuf>=4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "matplotlib>=3.8"]
+figures = ["matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
